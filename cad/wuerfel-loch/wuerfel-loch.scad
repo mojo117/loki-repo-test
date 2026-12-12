@@ -1,14 +1,16 @@
-// Würfel mit Durchgangsloch in der Mitte
-kantenlaenge = 20;      // Kantenlänge des Würfels in mm
-loch_durchmesser = 5;   // Durchmesser des Durchgangslochs in mm
-$fn = 64;               // Auflösung für runde Flächen
+// Würfel mit mittigem Durchgangsloch
+kante = 20;        // Kantenlänge des Würfels in mm
+loch_d = 5;        // Durchmesser des Durchgangslochs in mm
+eps = 0.2;         // Überstand für saubere Boolesche Differenz in mm
+
+$fn = 64;          // Auflösung für runde Flächen
 
 difference() {
-    // Würfel mittig auf X/Y, flach auf z=0
-    translate([-kantenlaenge / 2, -kantenlaenge / 2, 0])
-        cube([kantenlaenge, kantenlaenge, kantenlaenge]);
+    // Würfel zentriert in X/Y, Boden flach auf z = 0
+    translate([-kante/2, -kante/2, 0])
+        cube([kante, kante, kante]);
 
-    // Vertikales Durchgangsloch durch die Mitte (leicht überstehend für sauberes CSG)
-    translate([0, 0, -1])
-        cylinder(h = kantenlaenge + 2, d = loch_durchmesser);
+    // Durchgangsloch mittig entlang der Z-Achse
+    translate([0, 0, -eps])
+        cylinder(d = loch_d, h = kante + 2 * eps);
 }
